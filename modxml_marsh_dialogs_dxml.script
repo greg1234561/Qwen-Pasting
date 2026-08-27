@@ -1,0 +1,58 @@
+function on_xml_read()
+    RegisterScriptCallback("on_xml_read", function(xml_file_name, xml_obj)
+
+        local xml_to_change = [[gameplay\dialogs_marsh.xml]]
+		if xml_file_name == xml_to_change then
+
+	local renegade_guide_dialogs = [[
+	<dialog id="meet_guid_dv_renegade">
+		<dont_has_info>meet_guid_dv_renegade_over</dont_has_info>
+		<phrase_list>
+			<phrase id="0">
+				<text>meet_guid_dv_renegade_0</text>
+				<next>1</next>
+			</phrase>
+			<phrase id="1">
+				<text>meet_guid_dv_renegade_1</text>
+				<give_info>meet_guid_dv_renegade_over</give_info>
+			</phrase>
+		</phrase_list>
+	</dialog>
+
+	<dialog id="travel_guid_dv_renegade">
+		<has_info>meet_guid_dv_renegade_over</has_info>
+		<phrase_list>
+			<phrase id="0">
+				<text>travel_guid_dv_renegade_0</text>
+				<next>1</next>
+			</phrase>
+			<phrase id="1">
+				<text>travel_guid_dv_renegade_1</text>
+				<next>2</next>
+				<next>3</next>
+				<next>4</next>
+			</phrase>
+			<phrase id="2">
+				<text>travel_guid_dv_renegade_2</text>
+				<precondition>dialogs_mlr.have_money_to_jupiter_underground_guid_jup</precondition>
+				<action>dialogs_mlr.sell_money_to_jupiter_underground_guid_jup</action>
+				<action>dialogs_mlr.trucks_cemetery_guid</action>
+			</phrase>
+			<phrase id="3">
+				<text>travel_guid_dv_renegade_3</text>
+				<precondition>dialogs_mlr.have_money_to_radar_guid_pri</precondition>
+				<action>dialogs_mlr.sell_money_to_radar_guid_pri</action>
+				<action>dialogs_mlr.jup_guid_bandit_cont</action>
+			</phrase>
+			<phrase id="4">
+				<text>travel_guid_dv_renegade_4</text>
+			</phrase>
+		</phrase_list>
+	</dialog>
+	
+	</game_dialogs>
+            ]]
+            xml_obj:insertFromXMLString(renegade_guide_dialogs)
+        end
+    end)
+end
